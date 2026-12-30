@@ -1,6 +1,6 @@
 # Diabetes Prediction on Imbalanced Data
 
-Predicting diabetes from basic clinical measurements, with a focus on **catching more diabetic patients (recall)** rather than maximizing overall accuracy.
+Predicting diabetes from basic clinical measurements using **Logistic Regression, Decision Tree, Random Forest and XGBoost**, with a focus on **catching more diabetic patients (recall)** rather than maximizing overall accuracy.
 
 ## Dataset
 
@@ -30,16 +30,22 @@ How the imbalance is handled:
 3. **Feature selection:** remove weakly correlated and low-importance features, leaving 11.
 4. **Training:** `StandardScaler → SMOTE → classifier`, with hyperparameters explored using `RandomizedSearchCV`.
 
-## Models
+## Models Used
 
-- Logistic Regression (baseline)
-- Decision Tree (in the report only, not in the notebook)
-- Random Forest (**final model**)
-- XGBoost
+Four classification models were trained and compared:
+
+| Model | Type | Role | Main settings |
+|---|---|---|---|
+| **Logistic Regression** | Linear | Baseline | `max_iter=1000` |
+| **Decision Tree** | Single tree | Comparison | See project report |
+| **Random Forest** | Ensemble (bagging) | **Final model** | 400 trees, balanced class weights, threshold 0.49 |
+| **XGBoost** | Ensemble (boosting) | Comparison | 400 trees, max depth 5, learning rate 0.05 |
+
+Logistic Regression, Random Forest and XGBoost are in the notebook. The Decision Tree results are in the project report only: recall 0.50 and F1 0.40 for the diabetic class with all engineered features, and recall 0.38 and F1 0.32 with the reduced feature set.
 
 ## Results
 
-Test set of 1,052 patients (68 diabetic), using the 11 selected features. Precision, recall and F1 are for the **diabetic class**.
+Notebook results on a test set of 1,052 patients (68 diabetic), using the 11 selected features. Precision, recall and F1 are for the **diabetic class**.
 
 | Model | Precision | Recall | F1 | Accuracy | ROC-AUC | PR-AUC |
 |---|---|---|---|---|---|---|
@@ -66,3 +72,7 @@ Download the dataset, save it as `../data/DiaBD.csv` relative to the notebook, t
 
 The trained model was also deployed as a **Streamlit** web app on **AWS EC2**.
 
+
+
+- Vibolrottana Seng
+- Victor Michel Benadict Supipi Sudeshika Virajini Karunathilaka
