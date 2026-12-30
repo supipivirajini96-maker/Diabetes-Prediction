@@ -71,8 +71,3 @@ pip install pandas numpy scipy matplotlib seaborn scikit-learn imbalanced-learn 
 Download the dataset, save it as `../data/DiaBD.csv` relative to the notebook, then run all cells. This saves the model, threshold and feature list as `.pkl` files.
 
 The trained model was also deployed as a **Streamlit** web app on **AWS EC2**.
-
-
-
-- Vibolrottana Seng
-- Victor Michel Benadict Supipi Sudeshika Virajini Karunathilaka
